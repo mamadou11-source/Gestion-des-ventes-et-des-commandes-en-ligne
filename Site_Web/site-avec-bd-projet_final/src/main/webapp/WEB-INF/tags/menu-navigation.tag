@@ -7,5 +7,5 @@
 <%@tag description="Menu de navigation" pageEncoding="UTF-8"%>
 
 <a href="indexServlet">Accueil</a>
-<a href="a-propos">A propos</a>
+<a href="EnregistrementServlet">Enregistrement</a>
 <a href="produit.jsp">Produits</a>

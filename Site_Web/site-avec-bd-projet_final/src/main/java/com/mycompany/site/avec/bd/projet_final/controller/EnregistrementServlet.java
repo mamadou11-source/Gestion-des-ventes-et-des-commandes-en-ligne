@@ -5,8 +5,9 @@
 package com.mycompany.site.avec.bd.projet_final.controller;
 
 import com.mycompany.site.avec.bd.projet_final.model.Client;
+import com.mycompany.site.avec.bd.projet_final.model.Validateur;
 import java.io.IOException;
-import java.io.PrintWriter;
+
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -39,7 +40,7 @@ public class EnregistrementServlet extends HttpServlet {
       Client client = new Client(request.getParameter("prenom")
       //,autre champs......
       );
-      Set<ConstraintViolation<Client>> violations = VALIDATOR.validate(client);
+      Set<ConstraintViolation<Client>> violations = Validateur.validate(client);
       //Map champ =message (1er message par champs si plusieurs)
       Map<String,String> erreurs= new HashMap<>();
       for(ConstraintViolation<Client> v: violations){

@@ -718,3 +718,132 @@ COMMIT;
 SELECT *
 FROM V_DTX_COMMANDES;
 
+
+--1- fonction clients_select_all
+CREATE OR REPLACE FUNCTION CLIENTS_SELECT_ALL
+RETURN SYS_REFCURSOR
+AS
+    -- Historique de révision
+    -- DEVELOPEUR/EUSE                 DATE        MESSAGE
+    -- Mamadou Lamine Thiam (2521974)  2026-12-03  Conversion en fonction.
+    
+    P_RESULTAT SYS_REFCURSOR;
+BEGIN
+    -- Retourner tous les clients triés par nom et prénom.
+    OPEN P_RESULTAT FOR
+        SELECT *
+        FROM CLIENTS
+        ORDER BY NOM, PRENOM;
+
+    RETURN P_RESULTAT;
+END;
+/
+
+
+
+--2- fonction client select one
+CREATE OR REPLACE FUNCTION CLIENTS_SELECT_ONE (
+    P_ID_CLIENT IN RAW
+)
+RETURN SYS_REFCURSOR
+AS
+    -- Historique de révision
+    -- DEVELOPEUR/EUSE                 DATE        MESSAGE
+    -- Mamadou Lamine Thiam (2521974)  2026-12-03  Conversion en fonction.
+
+    P_RESULTAT SYS_REFCURSOR;
+BEGIN
+    -- Retourner le client correspondant à son identifiant.
+    OPEN P_RESULTAT FOR
+        SELECT *
+        FROM CLIENTS
+        WHERE ID_CLIENT = P_ID_CLIENT;
+
+    RETURN P_RESULTAT;
+END;
+/
+
+--3-fonction produit select all
+CREATE OR REPLACE FUNCTION PRODUITS_SELECT_ALL
+RETURN SYS_REFCURSOR
+AS
+    -- Historique de révision
+    -- DEVELOPEUR/EUSE                 DATE        MESSAGE
+    -- Mamadou Lamine Thiam (2521974)  2026-12-03  Conversion en fonction.
+
+    P_RESULTAT SYS_REFCURSOR;
+BEGIN
+    -- Retourner tous les produits triés par code.
+    OPEN P_RESULTAT FOR
+        SELECT *
+        FROM PRODUITS
+        ORDER BY CODE_PRODUIT;
+
+    RETURN P_RESULTAT;
+END;
+/
+
+--4- fonction produit select one
+CREATE OR REPLACE FUNCTION PRODUITS_SELECT_ONE (
+    P_ID_PRODUIT IN PRODUITS.ID_PRODUIT%TYPE
+)
+RETURN SYS_REFCURSOR
+AS
+    -- Historique de révision
+    -- DEVELOPEUR/EUSE                 DATE        MESSAGE
+    -- Mamadou Lamine Thiam (2521974)  2026-12-03  Conversion en fonction.
+
+    P_RESULTAT SYS_REFCURSOR;
+BEGIN
+    -- Retourner le produit correspondant à son identifiant.
+    OPEN P_RESULTAT FOR
+        SELECT *
+        FROM PRODUITS
+        WHERE ID_PRODUIT = P_ID_PRODUIT;
+
+    RETURN P_RESULTAT;
+END;
+/
+
+--5- fonction commande select all
+CREATE OR REPLACE FUNCTION COMMANDES_SELECT_ALL
+RETURN SYS_REFCURSOR
+AS
+    -- Historique de révision
+    -- DEVELOPEUR/EUSE                 DATE        MESSAGE
+    -- Mamadou Lamine Thiam (2521974)  2026-12-03  Conversion en fonction.
+
+    P_RESULTAT SYS_REFCURSOR;
+BEGIN
+    -- Retourner toutes les commandes de la plus récente à la plus ancienne.
+    OPEN P_RESULTAT FOR
+        SELECT *
+        FROM COMMANDES
+        ORDER BY DATE_CREATION DESC;
+
+    RETURN P_RESULTAT;
+END;
+/
+
+--6- fonction commande select one
+CREATE OR REPLACE FUNCTION COMMANDES_SELECT_ONE (
+    P_ID_COMMANDE IN COMMANDES.ID_COMMANDE%TYPE
+)
+RETURN SYS_REFCURSOR
+AS
+    -- Historique de révision
+    -- DEVELOPEUR/EUSE                 DATE        MESSAGE
+    -- Mamadou Lamine Thiam (2521974)  2026-12-03  Conversion en fonction.
+
+    P_RESULTAT SYS_REFCURSOR;
+BEGIN
+    -- Retourner la commande correspondant à son identifiant.
+    OPEN P_RESULTAT FOR
+        SELECT *
+        FROM COMMANDES
+        WHERE ID_COMMANDE = P_ID_COMMANDE;
+
+    RETURN P_RESULTAT;
+END;
+/
+
