@@ -40,7 +40,7 @@ public class EnregistrementServlet extends HttpServlet {
       Client client = new Client(request.getParameter("prenom")
       //,autre champs......
       );
-      Set<ConstraintViolation<Client>> violations = Validateur.validate(client);
+      Set<ConstraintViolation<Client>> violations = Validateur.valider(client);
       //Map champ =message (1er message par champs si plusieurs)
       Map<String,String> erreurs= new HashMap<>();
       for(ConstraintViolation<Client> v: violations){
