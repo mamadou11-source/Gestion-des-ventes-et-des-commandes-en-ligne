@@ -1,0 +1,25 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : 7 déc. 2026, 02:20:23
+    Author     : hp
+*/
+
+/* Messages d'erreur */
+.erreur {
+    color: red;
+    font-size: 14px;
+    margin-left: 5px;
+}
+
+/* style des étoiles*/
+.obligatoire {
+    color: red;
+}
+
+.succes {
+    color: green;
+    font-weight: bold;
+}

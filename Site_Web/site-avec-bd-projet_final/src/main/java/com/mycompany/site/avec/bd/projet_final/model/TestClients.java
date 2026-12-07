@@ -53,7 +53,7 @@ public class TestClients {
 
         Client client = clientsDAO.selectAll()
                 .stream()
-                .filter(c -> c.getUtilisateur().equals("TESTCLIENT001"))
+                .filter(c -> "TESTCLIENT001".equals(c.getUtilisateur()))
                 .findFirst()
                 .orElse(null);
 

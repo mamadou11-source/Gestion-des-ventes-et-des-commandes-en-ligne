@@ -25,8 +25,7 @@ public class IndexServlet extends HttpServlet {
       
     //appeler la vue
     request.getRequestDispatcher("/WEB-INF/views/index.jsp")
-            .forward(request,response);
-
+        .forward(request, response);
     }
 
 }

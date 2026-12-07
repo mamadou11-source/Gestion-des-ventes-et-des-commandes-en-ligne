@@ -1,11 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
-   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-   xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
-   version="6.0">
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <!-- Déclaration des servlets -->
+    <servlet>
+        <servlet-name>IndexServlet</servlet-name>
+        <servlet-class>com.mycompany.site.avec.bd.projet_final.controller.IndexServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>ConnexionServlet</servlet-name>
+        <servlet-class>com.mycompany.site.avec.bd.projet_final.controller.ConnexionServlet</servlet-class>
+    </servlet>
+    
+    <servlet>
+    <servlet-name>AcheterServlet</servlet-name>
+    <servlet-class>com.mycompany.site.avec.bd.projet_final.controller.AcheterServlet</servlet-class>
+    </servlet>
+
+    <!-- Mapping des servlets -->
+    <servlet-mapping>
+        <servlet-name>IndexServlet</servlet-name>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>ConnexionServlet</servlet-name>
+        <url-pattern>/ConnexionServlet</url-pattern>
+    </servlet-mapping>
+    
+    <servlet-mapping>
+    <servlet-name>AcheterServlet</servlet-name>
+    <url-pattern>/AcheterServlet</url-pattern>
+    </servlet-mapping>
+
     <session-config>
-        <session-timeout>
-            30
-        </session-timeout>
+        <session-timeout>30</session-timeout>
     </session-config>
+
 </web-app>

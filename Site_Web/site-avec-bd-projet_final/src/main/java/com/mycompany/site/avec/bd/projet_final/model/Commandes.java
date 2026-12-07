@@ -7,7 +7,6 @@ import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
-import java.math.BigDecimal;
 import oracle.jdbc.OracleTypes;
 
 // Gère les opérations sur la table COMMANDES
@@ -38,7 +37,11 @@ public class Commandes {
                     commande.setQuantite(rs.getInt("QUANTITE"));
                     commande.setPrixVente(rs.getBigDecimal("PRIX_VENTE"));
                     commande.setCommentaires(rs.getString("COMMENTAIRES"));
-                    commande.setEcofrais(rs.getBigDecimal("ECOFRAIS"));
+
+                    commande.setSousTotal(rs.getBigDecimal("SOUS_TOTAL"));
+                    commande.setMontantTaxes(rs.getBigDecimal("MONTANT_TAXES"));
+                    commande.setTotal(rs.getBigDecimal("TOTAL"));
+
                     commande.setUtcDrift(rs.getTimestamp("UTC_DRIFT"));
                     commande.setDateCreation(rs.getTimestamp("DATE_CREATION"));
                     commande.setDateModification(rs.getTimestamp("DATE_MODIFICATION"));
@@ -79,7 +82,11 @@ public class Commandes {
                     commande.setQuantite(rs.getInt("QUANTITE"));
                     commande.setPrixVente(rs.getBigDecimal("PRIX_VENTE"));
                     commande.setCommentaires(rs.getString("COMMENTAIRES"));
-                    commande.setEcofrais(rs.getBigDecimal("ECOFRAIS"));
+
+                    commande.setSousTotal(rs.getBigDecimal("SOUS_TOTAL"));
+                    commande.setMontantTaxes(rs.getBigDecimal("MONTANT_TAXES"));
+                    commande.setTotal(rs.getBigDecimal("TOTAL"));
+
                     commande.setUtcDrift(rs.getTimestamp("UTC_DRIFT"));
                     commande.setDateCreation(rs.getTimestamp("DATE_CREATION"));
                     commande.setDateModification(rs.getTimestamp("DATE_MODIFICATION"));
@@ -98,7 +105,7 @@ public class Commandes {
     // Ajoute une nouvelle commande avec la procédure Oracle
     public void insert(Commande commande) {
 
-        String sql = "{call COMMANDES_INSERT(?, ?, ?, ?, ?, ?)}";
+        String sql = "{call COMMANDES_INSERT(?, ?, ?, ?, ?)}";
 
         try (Connection cn = ConfigBD.getConnection();
              CallableStatement cs = cn.prepareCall(sql)) {
@@ -108,7 +115,6 @@ public class Commandes {
             cs.setInt(3, commande.getQuantite());
             cs.setBigDecimal(4, commande.getPrixVente());
             cs.setString(5, commande.getCommentaires());
-            cs.setBigDecimal(6, commande.getEcofrais());
 
             cs.execute();
 
@@ -120,7 +126,7 @@ public class Commandes {
     // Modifie une commande avec la procédure Oracle
     public void update(Commande commande) {
 
-        String sql = "{call COMMANDES_UPDATE(?, ?, ?, ?, ?, ?, ?)}";
+        String sql = "{call COMMANDES_UPDATE(?, ?, ?, ?, ?, ?)}";
 
         try (Connection cn = ConfigBD.getConnection();
              CallableStatement cs = cn.prepareCall(sql)) {
@@ -131,7 +137,6 @@ public class Commandes {
             cs.setInt(4, commande.getQuantite());
             cs.setBigDecimal(5, commande.getPrixVente());
             cs.setString(6, commande.getCommentaires());
-            cs.setBigDecimal(7, commande.getEcofrais());
 
             cs.execute();
 
@@ -185,7 +190,11 @@ public class Commandes {
                     commande.setQuantite(rs.getInt("QUANTITE"));
                     commande.setPrixVente(rs.getBigDecimal("PRIX_VENTE_COMMANDE"));
                     commande.setCommentaires(rs.getString("COMMENTAIRES"));
-                    commande.setEcofrais(rs.getBigDecimal("ECOFRAIS"));
+
+                    commande.setSousTotal(rs.getBigDecimal("SOUS_TOTAL"));
+                    commande.setMontantTaxes(rs.getBigDecimal("MONTANT_TAXES"));
+                    commande.setTotal(rs.getBigDecimal("TOTAL"));
+
                     commande.setUtcDrift(rs.getTimestamp("UTC_DRIFT"));
                     commande.setDateCreation(rs.getTimestamp("DATE_CREATION"));
                     commande.setDateModification(rs.getTimestamp("DATE_MODIFICATION"));

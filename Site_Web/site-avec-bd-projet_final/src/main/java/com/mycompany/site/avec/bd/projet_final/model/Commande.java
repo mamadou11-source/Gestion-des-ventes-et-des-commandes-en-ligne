@@ -16,7 +16,9 @@ public class Commande {
     private Integer quantite;
     private BigDecimal prixVente;
     private String commentaires;
-    private BigDecimal ecofrais;
+    private BigDecimal sousTotal;
+    private BigDecimal montantTaxes;
+    private BigDecimal total;
     private Timestamp utcDrift;
     private Timestamp dateCreation;
     private Timestamp dateModification;
@@ -31,11 +33,11 @@ public class Commande {
         this.idProduit = idProduit;
     }
 
-    // Constructeur permettant d'initialiser tous les attributs
+    // Constructeur permettant d'initialiser les attributs
     public Commande(String idCommande, String idClient, String idProduit,
             Integer quantite, BigDecimal prixVente, String commentaires,
-            BigDecimal ecofrais, Timestamp utcDrift,
-            Timestamp dateCreation, Timestamp dateModification) {
+            Timestamp utcDrift, Timestamp dateCreation,
+            Timestamp dateModification) {
 
         this.idCommande = idCommande;
         this.idClient = idClient;
@@ -43,7 +45,6 @@ public class Commande {
         this.quantite = quantite;
         this.prixVente = prixVente;
         this.commentaires = commentaires;
-        this.ecofrais = ecofrais;
         this.utcDrift = utcDrift;
         this.dateCreation = dateCreation;
         this.dateModification = dateModification;
@@ -99,12 +100,28 @@ public class Commande {
         this.commentaires = commentaires;
     }
 
-    public BigDecimal getEcofrais() {
-        return ecofrais;
+    public BigDecimal getSousTotal() {
+        return sousTotal;
     }
 
-    public void setEcofrais(BigDecimal ecofrais) {
-        this.ecofrais = ecofrais;
+    public void setSousTotal(BigDecimal sousTotal) {
+        this.sousTotal = sousTotal;
+    }
+
+    public BigDecimal getMontantTaxes() {
+        return montantTaxes;
+    }
+
+    public void setMontantTaxes(BigDecimal montantTaxes) {
+        this.montantTaxes = montantTaxes;
+    }
+
+    public BigDecimal getTotal() {
+        return total;
+    }
+
+    public void setTotal(BigDecimal total) {
+        this.total = total;
     }
 
     public Timestamp getUtcDrift() {

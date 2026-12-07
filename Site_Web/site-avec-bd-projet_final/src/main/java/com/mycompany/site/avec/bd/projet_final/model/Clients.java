@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.CallableStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 import oracle.jdbc.OracleTypes;
@@ -177,6 +178,46 @@ public class Clients {
         } catch (SQLException e) {
             throw new RuntimeException("Erreur lors de la suppression du client", e);
         }
+    }
+
+    // Récupère le mot de passe associé à un nom d'utilisateur
+    public String connexion(String utilisateur) {
+
+        String sql = "{call CONNEXION(?, ?)}";
+
+        try (Connection cn = ConfigBD.getConnection();
+             CallableStatement cs = cn.prepareCall(sql)) {
+
+            cs.setString(1, utilisateur);
+            cs.registerOutParameter(2, Types.VARCHAR);
+
+            cs.execute();
+
+            return cs.getString(2);
+
+        } catch (SQLException e) {
+            throw new RuntimeException(
+                    "Erreur lors de la vérification de la connexion", e
+            );
+        }
+    }
+
+    // Vérifie les identifiants et récupère toutes les informations du client
+    public Client connexion(String utilisateur, String motDePasse) {
+
+        String motDePasseEnregistre = connexion(utilisateur);
+
+        if (!PasswordUtil.verify(motDePasse, motDePasseEnregistre)) {
+            return null;
+        }
+
+        for (Client client : selectAll()) {
+            if (client.getUtilisateur().equals(utilisateur)) {
+                return client;
+            }
+        }
+
+        return null;
     }
 
     // Convertit un identifiant hexadécimal en tableau de bytes

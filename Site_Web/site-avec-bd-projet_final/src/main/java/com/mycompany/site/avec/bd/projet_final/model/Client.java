@@ -1,6 +1,7 @@
 package com.mycompany.site.avec.bd.projet_final.model;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
@@ -18,14 +19,37 @@ public class Client {
     @Size(max = 20, message = "Le prénom ne peut pas dépasser 20 caractères.")
     private String prenom;
 
+    @NotBlank(message = "Le nom est obligatoire.")
+    @Size(max = 20, message = "Le nom ne peut pas dépasser 20 caractères.")
     private String nom;
+
+    @NotBlank(message = "L'adresse est obligatoire.")
+    @Size(max = 25, message = "L'adresse ne peut pas dépasser 25 caractères.")
     private String adresse;
+
+    @NotBlank(message = "La ville est obligatoire.")
+    @Size(max = 25, message = "La ville ne peut pas dépasser 25 caractères.")
     private String ville;
+
+    @Size(max = 25, message = "La province ne peut pas dépasser 25 caractères.")
     private String province;
+
+    @NotBlank(message = "Le code postal est obligatoire.")
+    @Size(max = 7, message = "Le code postal ne peut pas dépasser 7 caractères.")
     private String codePostal;
+
+    @NotBlank(message = "Le nom d'utilisateur est obligatoire.")
+    @Size(max = 15, message = "Le nom d'utilisateur ne peut pas dépasser 15 caractères.")
     private String utilisateur;
+
+    @NotBlank(message = "Le mot de passe est obligatoire.")
+    @Size(max = 255, message = "Le mot de passe ne peut pas dépasser 255 caractères.")
     private String motDePasse;
+
+    @NotNull(message = "L'image est obligatoire.")
+    @Size(max = 16 * 1024 * 1024, message = "L'image ne peut pas dépasser 16 Mo.")
     private byte[] photo;
+
     private String nationalite;
     private BigDecimal poids;
     private BigDecimal temperature;
@@ -36,10 +60,11 @@ public class Client {
     // Constructeur vide
     public Client() {
     }
+
     // Constructeur avec le prénom
-public Client(String prenom) {
-    this.prenom = prenom;
-}
+    public Client(String prenom) {
+        this.prenom = prenom;
+    }
 
     // Constructeur permettant d'initialiser tous les attributs
     public Client(String idClient, String prenom, String nom, String adresse,
@@ -66,7 +91,7 @@ public Client(String prenom) {
         this.dateModification = dateModification;
     }
 
-    // Getters et setters : permettent de lire et modifier les attributs
+    // Getters et setters
 
     public String getIdClient() {
         return idClient;

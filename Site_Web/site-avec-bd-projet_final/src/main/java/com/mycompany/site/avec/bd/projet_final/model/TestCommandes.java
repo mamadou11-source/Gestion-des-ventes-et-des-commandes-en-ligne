@@ -44,7 +44,6 @@ public class TestCommandes {
             nouvelleCommande.setQuantite(1);
             nouvelleCommande.setPrixVente(new BigDecimal("39.99"));
             nouvelleCommande.setCommentaires(commentaireTest);
-            nouvelleCommande.setEcofrais(new BigDecimal("1.00"));
 
             commandesDAO.insert(nouvelleCommande);
 
@@ -73,6 +72,9 @@ public class TestCommandes {
 
             if (commandeTrouvee != null) {
                 System.out.println("Commande trouvée : " + commandeTrouvee.getCommentaires());
+                System.out.println("Sous-total : " + commandeTrouvee.getSousTotal());
+                System.out.println("Montant des taxes : " + commandeTrouvee.getMontantTaxes());
+                System.out.println("Total : " + commandeTrouvee.getTotal());
             } else {
                 System.out.println("Commande introuvable.");
             }
@@ -89,6 +91,9 @@ public class TestCommandes {
 
             System.out.println("Nouvelle quantité : " + commandeModifiee.getQuantite());
             System.out.println("Nouveau commentaire : " + commandeModifiee.getCommentaires());
+            System.out.println("Nouveau sous-total : " + commandeModifiee.getSousTotal());
+            System.out.println("Nouveau montant des taxes : " + commandeModifiee.getMontantTaxes());
+            System.out.println("Nouveau total : " + commandeModifiee.getTotal());
 
             // 5. Tester recherche()
             System.out.println("\n===== TEST RECHERCHE =====");
