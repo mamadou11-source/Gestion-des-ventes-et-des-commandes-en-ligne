@@ -1,13 +1,5 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.site.avec.bd.projet_final.controller;
 
-/**
- *
- * @author hp
- */
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -15,6 +7,15 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
+
+/**
+ *
+ * @author hp
+ */
+
+// Historique de révision
+// DEVELOPPEUR            DATE         MESSAGE
+// Mamadou Lamine Thiam (2521974)   2026-12-10   Vérification et sécurisation de la déconnexion.
 
 @WebServlet(name = "DeconnexionServlet", urlPatterns = {"/DeconnexionServlet"})
 public class DeconnexionServlet extends HttpServlet {
@@ -29,6 +30,6 @@ public class DeconnexionServlet extends HttpServlet {
             session.invalidate();
         }
 
-       response.sendRedirect(request.getContextPath() + "/");   
+        response.sendRedirect(request.getContextPath() + "/");
     }
 }

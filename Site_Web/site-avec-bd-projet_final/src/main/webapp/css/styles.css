@@ -1,25 +1,234 @@
-/*
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
-*/
-/* 
-    Created on : 7 déc. 2026, 02:20:23
-    Author     : hp
-*/
+/* =========================================
+   DESIGN GENERAL
+   ========================================= */
 
-/* Messages d'erreur */
-.erreur {
-    color: red;
-    font-size: 14px;
-    margin-left: 5px;
+* {
+    box-sizing: border-box;
 }
 
-/* style des étoiles*/
+body {
+    margin: 0;
+    padding: 25px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #e8eef5, #f8fafc);
+    color: #263445;
+    min-height: 100vh;
+}
+
+/* =========================================
+   MENU DE NAVIGATION
+   ========================================= */
+
+nav {
+    background-color: #17365d;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 18px;
+    border-radius: 6px;
+    transition: background-color 0.3s;
+}
+
+nav a:hover {
+    background-color: #2874a6;
+}
+
+/* =========================================
+   CONTENU PRINCIPAL
+   ========================================= */
+
+body > h1,
+body > h2,
+h2 {
+    color: #17365d;
+}
+
+/* =========================================
+   FORMULAIRES
+   ========================================= */
+
+form {
+    background-color: white;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="file"],
+select,
+textarea {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    max-width: 100%;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    margin-top: 6px;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2874a6;
+    box-shadow: 0 0 0 2px rgba(40, 116, 166, 0.15);
+}
+
+/* =========================================
+   BOUTONS
+   ========================================= */
+
+input[type="submit"],
+button {
+    background-color: #17365d;
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+input[type="submit"]:hover,
+button:hover {
+    background-color: #2874a6;
+}
+
+/* =========================================
+   TABLEAUX
+   ========================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin-top: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th {
+    background-color: #17365d;
+    color: white;
+    padding: 13px;
+    text-align: left;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:nth-child(even) {
+    background-color: #f1f5f9;
+}
+
+tr:hover {
+    background-color: #e2edf7;
+}
+
+/* =========================================
+   MESSAGES
+   ========================================= */
+
+.erreur {
+    color: #d00000;
+    font-size: 14px;
+    margin-left: 5px;
+    font-weight: bold;
+}
+
 .obligatoire {
     color: red;
+    font-weight: bold;
 }
 
 .succes {
-    color: green;
+    color: #16803c;
     font-weight: bold;
+    background-color: #e6f7eb;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+/* =========================================
+   IMAGES
+   ========================================= */
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* =========================================
+   PIED DE PAGE
+   ========================================= */
+
+footer {
+    text-align: center;
+    margin-top: 35px;
+    padding: 18px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* =========================================
+   ADAPTATION AUX PETITS ECRANS
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+
+    body {
+        padding: 12px;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    nav a {
+        text-align: center;
+    }
+
+    form {
+        padding: 15px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
 }

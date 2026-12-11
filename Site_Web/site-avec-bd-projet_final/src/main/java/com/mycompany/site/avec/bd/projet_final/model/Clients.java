@@ -41,10 +41,6 @@ public class Clients {
                     client.setUtilisateur(rs.getString("UTILISATEUR"));
                     client.setMotDePasse(rs.getString("MOT_DE_PASSE"));
                     client.setPhoto(rs.getBytes("PHOTO"));
-                    client.setNationalite(rs.getString("NATIONALITE"));
-                    client.setPoids(rs.getBigDecimal("POIDS"));
-                    client.setTemperature(rs.getBigDecimal("TEMPERATURE"));
-                    client.setUtcDrift(rs.getTimestamp("UTC_DRIFT"));
                     client.setDateCreation(rs.getTimestamp("DATE_CREATION"));
                     client.setDateModification(rs.getTimestamp("DATE_MODIFICATION"));
 
@@ -88,10 +84,6 @@ public class Clients {
                     client.setUtilisateur(rs.getString("UTILISATEUR"));
                     client.setMotDePasse(rs.getString("MOT_DE_PASSE"));
                     client.setPhoto(rs.getBytes("PHOTO"));
-                    client.setNationalite(rs.getString("NATIONALITE"));
-                    client.setPoids(rs.getBigDecimal("POIDS"));
-                    client.setTemperature(rs.getBigDecimal("TEMPERATURE"));
-                    client.setUtcDrift(rs.getTimestamp("UTC_DRIFT"));
                     client.setDateCreation(rs.getTimestamp("DATE_CREATION"));
                     client.setDateModification(rs.getTimestamp("DATE_MODIFICATION"));
 

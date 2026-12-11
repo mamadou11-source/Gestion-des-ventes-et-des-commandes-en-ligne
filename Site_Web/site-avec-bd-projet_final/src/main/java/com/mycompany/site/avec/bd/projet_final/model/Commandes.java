@@ -41,8 +41,6 @@ public class Commandes {
                     commande.setSousTotal(rs.getBigDecimal("SOUS_TOTAL"));
                     commande.setMontantTaxes(rs.getBigDecimal("MONTANT_TAXES"));
                     commande.setTotal(rs.getBigDecimal("TOTAL"));
-
-                    commande.setUtcDrift(rs.getTimestamp("UTC_DRIFT"));
                     commande.setDateCreation(rs.getTimestamp("DATE_CREATION"));
                     commande.setDateModification(rs.getTimestamp("DATE_MODIFICATION"));
 
@@ -86,8 +84,6 @@ public class Commandes {
                     commande.setSousTotal(rs.getBigDecimal("SOUS_TOTAL"));
                     commande.setMontantTaxes(rs.getBigDecimal("MONTANT_TAXES"));
                     commande.setTotal(rs.getBigDecimal("TOTAL"));
-
-                    commande.setUtcDrift(rs.getTimestamp("UTC_DRIFT"));
                     commande.setDateCreation(rs.getTimestamp("DATE_CREATION"));
                     commande.setDateModification(rs.getTimestamp("DATE_MODIFICATION"));
 
@@ -189,13 +185,17 @@ public class Commandes {
                     commande.setIdProduit(bytesToHex(rs.getBytes("ID_PRODUIT")));
                     commande.setQuantite(rs.getInt("QUANTITE"));
                     commande.setPrixVente(rs.getBigDecimal("PRIX_VENTE_COMMANDE"));
-                    commande.setCommentaires(rs.getString("COMMENTAIRES"));
+                    commande.setPrenom(rs.getString("PRENOM"));
+                    commande.setNom(rs.getString("NOM"));
+                    commande.setVille(rs.getString("VILLE"));
 
+                    commande.setCodeProduit(rs.getString("CODE_PRODUIT"));
+                    commande.setDescription(rs.getString("DESCRIPTION"));
+                    commande.setPrixVenteProduit(rs.getBigDecimal("PRIX_VENTE_PRODUIT"));
+                    commande.setMontantFacture(rs.getBigDecimal("MONTANT_FACTURE"));
                     commande.setSousTotal(rs.getBigDecimal("SOUS_TOTAL"));
                     commande.setMontantTaxes(rs.getBigDecimal("MONTANT_TAXES"));
                     commande.setTotal(rs.getBigDecimal("TOTAL"));
-
-                    commande.setUtcDrift(rs.getTimestamp("UTC_DRIFT"));
                     commande.setDateCreation(rs.getTimestamp("DATE_CREATION"));
                     commande.setDateModification(rs.getTimestamp("DATE_MODIFICATION"));
 

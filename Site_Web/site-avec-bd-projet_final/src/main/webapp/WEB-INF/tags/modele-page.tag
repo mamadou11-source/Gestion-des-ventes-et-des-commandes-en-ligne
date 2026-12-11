@@ -1,9 +1,9 @@
 <%-- 
     Document   : modele-page
-    Created on : Oct 1, 2026
-    Author     : Alonso
+    Created on : dec 10, 2026
+    Author     : hp
 --%>
-
+<%@taglib prefix="c" uri="jakarta.tags.core"%>
 <%@taglib prefix="mes-action-tags" tagdir="/WEB-INF/tags" %>
 
 <%@tag description="page par default" pageEncoding="UTF-8" body-content="scriptless"%>
@@ -17,7 +17,7 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <link rel="stylesheet" href="${pageContext.request.contextPath}/css/styles.css">
-        <title>${title}</title>
+        <title><c:out value="${title}"/></title>
     </head>
 
     <body class="${bgColor}">

@@ -36,8 +36,6 @@ public class Produits {
                     produit.setDescription(rs.getString("DESCRIPTION"));
                     produit.setPrixVente(rs.getBigDecimal("PRIX_VENTE"));
                     produit.setPrixCoutant(rs.getBigDecimal("PRIX_COUTANT"));
-                    produit.setBufferOracle(rs.getBigDecimal("BUFFER_ORACLE"));
-                    produit.setUtcDrift(rs.getTimestamp("UTC_DRIFT"));
                     produit.setDateCreation(rs.getTimestamp("DATE_CREATION"));
                     produit.setDateModification(rs.getTimestamp("DATE_MODIFICATION"));
 
@@ -76,8 +74,6 @@ public class Produits {
                     produit.setDescription(rs.getString("DESCRIPTION"));
                     produit.setPrixVente(rs.getBigDecimal("PRIX_VENTE"));
                     produit.setPrixCoutant(rs.getBigDecimal("PRIX_COUTANT"));
-                    produit.setBufferOracle(rs.getBigDecimal("BUFFER_ORACLE"));
-                    produit.setUtcDrift(rs.getTimestamp("UTC_DRIFT"));
                     produit.setDateCreation(rs.getTimestamp("DATE_CREATION"));
                     produit.setDateModification(rs.getTimestamp("DATE_MODIFICATION"));
 

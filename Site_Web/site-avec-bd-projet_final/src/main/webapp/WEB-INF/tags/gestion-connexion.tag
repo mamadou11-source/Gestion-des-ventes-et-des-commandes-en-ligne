@@ -9,9 +9,10 @@
 
 <c:choose>
     <c:when test="${empty sessionScope.idClient}">
-<c:if test="${not empty erreur}">
-    <p class="erreur">${erreur}</p>
-</c:if>
+
+        <c:if test="${not empty erreur}">
+            <p class="erreur"><c:out value="${erreur}"/></p>
+        </c:if>
 
         <form action="${pageContext.request.contextPath}/ConnexionServlet"
               method="POST">
@@ -39,20 +40,24 @@
     </c:when>
 
     <c:otherwise>
+
         <img src="${pageContext.request.contextPath}/PhotoServlet"
-     alt="Photo du client"
-     width="100"
-     height="100">
-        
+             alt="Photo du client"
+             width="100"
+             height="100">
+
         <p>
-            Bienvenue ${sessionScope.client.prenom}
-            ${sessionScope.client.nom}
+            Bienvenue
+            <c:out value="${sessionScope.client.prenom}"/>
+            <c:out value="${sessionScope.client.nom}"/>
         </p>
 
-    <form action="${pageContext.request.contextPath}/DeconnexionServlet"
-      method="POST">
-    <input type="submit" value="Déconnexion">
-    </form>
+        <form action="${pageContext.request.contextPath}/DeconnexionServlet"
+              method="POST">
+
+            <input type="submit" value="Déconnexion">
+
+        </form>
 
     </c:otherwise>
 </c:choose>

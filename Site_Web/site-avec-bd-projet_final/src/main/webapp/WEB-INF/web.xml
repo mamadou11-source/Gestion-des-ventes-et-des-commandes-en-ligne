@@ -14,10 +14,15 @@
         <servlet-name>ConnexionServlet</servlet-name>
         <servlet-class>com.mycompany.site.avec.bd.projet_final.controller.ConnexionServlet</servlet-class>
     </servlet>
-    
+
     <servlet>
-    <servlet-name>AcheterServlet</servlet-name>
-    <servlet-class>com.mycompany.site.avec.bd.projet_final.controller.AcheterServlet</servlet-class>
+        <servlet-name>AcheterServlet</servlet-name>
+        <servlet-class>com.mycompany.site.avec.bd.projet_final.controller.AcheterServlet</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>CommandesServlet</servlet-name>
+        <servlet-class>com.mycompany.site.avec.bd.projet_final.controller.CommandesServlet</servlet-class>
     </servlet>
 
     <!-- Mapping des servlets -->
@@ -30,14 +35,36 @@
         <servlet-name>ConnexionServlet</servlet-name>
         <url-pattern>/ConnexionServlet</url-pattern>
     </servlet-mapping>
-    
+
     <servlet-mapping>
-    <servlet-name>AcheterServlet</servlet-name>
-    <url-pattern>/AcheterServlet</url-pattern>
+        <servlet-name>AcheterServlet</servlet-name>
+        <url-pattern>/AcheterServlet</url-pattern>
     </servlet-mapping>
 
+    <servlet-mapping>
+        <servlet-name>CommandesServlet</servlet-name>
+        <url-pattern>/CommandesServlet</url-pattern>
+    </servlet-mapping>
+
+    <!-- Configuration de la session -->
     <session-config>
         <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+            <secure>true</secure>
+        </cookie-config>
     </session-config>
+
+    <!-- Obliger l'utilisation de HTTPS -->
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>Site sécurisé</web-resource-name>
+            <url-pattern>/*</url-pattern>
+        </web-resource-collection>
+
+        <user-data-constraint>
+            <transport-guarantee>CONFIDENTIAL</transport-guarantee>
+        </user-data-constraint>
+    </security-constraint>
 
 </web-app>
